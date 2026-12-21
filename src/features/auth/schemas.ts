@@ -35,8 +35,15 @@ export const resetPasswordSchema = z
     message: 'Şifreler eşleşmiyor',
   });
 
+const PHONE_CODE_PATTERN = /^\d{6}$/;
+
+export const phoneCodeSchema = z.object({
+  code: z.string().regex(PHONE_CODE_PATTERN, 'SMS ile gelen 6 haneli kodu girin'),
+});
+
 /** One-time token from the links in verification and password reset e-mails. */
 export const linkTokenSchema = z.string().trim().min(1);
 
 export type LoginFormInput = z.input<typeof loginSchema>;
 export type RegisterFormInput = z.input<typeof registerSchema>;
+export type PhoneCodeFormInput = z.input<typeof phoneCodeSchema>;

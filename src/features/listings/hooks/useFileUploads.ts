@@ -1,5 +1,7 @@
 import { useEffect, useReducer, useRef, type Dispatch } from 'react';
 import { toast } from 'sonner';
+import { isPhoneNotVerified } from '@/features/auth/phoneVerification';
+import { usePhoneVerificationStore } from '@/features/auth/phoneVerificationStore';
 import { toApiError } from '@/shared/api/apiError';
 import { rateLimitWaitSeconds, toUploadFailure } from '../images/imageUploadFailure';
 import {
@@ -146,6 +148,10 @@ function useUploadQueue<TContentType extends string>(
       if (waitSeconds !== undefined) {
         waitAndRetryFirst(key, waitSeconds);
         return;
+      }
+      // Listing image uploads need a verified phone; the photo can be retried right after
+      if (isPhoneNotVerified(error)) {
+        usePhoneVerificationStore.getState().open();
       }
       const failure = toUploadFailure(error, target);
       const retry = failure.retryable ? () => retryUpload(key) : undefined;

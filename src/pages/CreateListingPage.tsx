@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { PhoneVerificationAlert } from '@/features/auth/components/PhoneVerificationAlert';
 import { CREATE_CONFIRM, createdMessage } from '@/features/listings/approval';
 import { ListingForm } from '@/features/listings/form/ListingForm';
 import { EMPTY_LISTING_FORM } from '@/features/listings/form/listingFormMapping';
@@ -22,7 +23,8 @@ export function CreateListingPage() {
       <p className="mt-2 text-muted">
         Aracının bilgilerini eksiksiz gir; dolu ilanlar aramalarda daha çok ilgi görür.
       </p>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-6">
+        <PhoneVerificationAlert />
         <ListingForm
           defaultValues={EMPTY_LISTING_FORM}
           submitLabel="İlanı yayınla"

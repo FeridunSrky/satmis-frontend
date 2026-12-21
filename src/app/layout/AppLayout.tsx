@@ -1,5 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
+import { PhoneVerificationBanner } from '@/features/auth/components/PhoneVerificationBanner';
+import { PhoneVerificationDialog } from '@/features/auth/components/PhoneVerificationDialog';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -14,10 +16,12 @@ export function AppLayout() {
       </a>
       <Header />
       <EmailVerificationBanner />
+      <PhoneVerificationBanner />
       <main id="main-content" className="flex flex-1 flex-col">
         <Outlet />
       </main>
       <Footer />
+      <PhoneVerificationDialog />
       <ScrollRestoration />
     </div>
   );

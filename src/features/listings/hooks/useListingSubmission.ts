@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { UseFormSetError } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { isPhoneNotVerified } from '@/features/auth/phoneVerification';
+import { usePhoneVerificationStore } from '@/features/auth/phoneVerificationStore';
 import {
   EMAIL_NOT_VERIFIED_CODE,
   IMAGE_NOT_AVAILABLE_CODE,
@@ -38,6 +40,11 @@ export function useListingSubmission({ onSubmit, canReload, setError }: ListingS
     }
     if (apiError.kind === 'http' && apiError.code === EMAIL_NOT_VERIFIED_CODE) {
       setNeedsEmailVerification(true);
+      return;
+    }
+    // The dialog opens over the form, so everything typed is still there to send again
+    if (isPhoneNotVerified(error)) {
+      usePhoneVerificationStore.getState().open();
       return;
     }
     // Only accounts created before phones became mandatory can hit this

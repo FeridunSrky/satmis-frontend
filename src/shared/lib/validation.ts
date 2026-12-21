@@ -5,9 +5,11 @@ const EMAIL_MAX_LENGTH = 100;
 const NAME_MAX_LENGTH = 50;
 export const PASSWORD_MIN_LENGTH = 8;
 const PASSWORD_MAX_LENGTH = 64;
-const PHONE_PATTERN = /^\+?[0-9]{10,15}$/;
-// People type "0532 123 45 67" or "(0532) 123-45-67"; the backend only accepts digits
-const PHONE_FORMATTING_CHARACTERS = /[\s\-().]/g;
+// Turkish mobile numbers only, as the backend accepts them; it stores them as +905XXXXXXXXX
+const TURKISH_MOBILE_PATTERN = /^(\+90|90|0)?5[0-9]{9}$/;
+// People type "0532 123 45 67" or "(0532) 123-45-67"; the backend only accepts digits and "+"
+const NON_PHONE_CHARACTERS = /[^\d+]/g;
+export const PHONE_PLACEHOLDER = '05XX XXX XX XX';
 
 export const emailSchema = z
   .string()
@@ -34,8 +36,8 @@ export function personNameSchema(label: string) {
 // Buyers reach sellers by phone, so the backend requires it at sign-up and in the profile
 export const phoneSchema = z
   .string()
-  .transform((value) => value.replace(PHONE_FORMATTING_CHARACTERS, ''))
+  .transform((value) => value.replace(NON_PHONE_CHARACTERS, ''))
   .refine((value) => value !== '', { message: 'Telefon numarası zorunludur' })
-  .refine((value) => value === '' || PHONE_PATTERN.test(value), {
-    message: 'Telefon numarası 10-15 haneli olmalıdır (örn. 05321234567)',
+  .refine((value) => value === '' || TURKISH_MOBILE_PATTERN.test(value), {
+    message: 'Geçerli bir cep telefonu numarası girin (örn. 05321234567)',
   });

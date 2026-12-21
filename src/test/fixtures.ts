@@ -8,9 +8,16 @@ export const testUser: UserResponse = {
   phone: '05321234567',
   role: 'USER',
   emailVerified: true,
+  phoneVerified: true,
 };
 
-export const unverifiedUser: UserResponse = { ...testUser, emailVerified: false };
+export const unverifiedUser: UserResponse = {
+  ...testUser,
+  emailVerified: false,
+  phoneVerified: false,
+};
+
+export const phoneUnverifiedUser: UserResponse = { ...testUser, phoneVerified: false };
 
 export const adminUser: UserResponse = {
   ...testUser,
