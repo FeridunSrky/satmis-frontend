@@ -66,6 +66,7 @@ export function buildListingDetail(overrides: Partial<ListingDetail> = {}): List
       fromWho: 'OWNER',
       hasDamageRecord: false,
       exchangeable: true,
+      bodyParts: null,
     },
     images: [
       { id: 2, url: 'https://cdn.example.com/clio-2.jpg', displayOrder: 1, cover: false },

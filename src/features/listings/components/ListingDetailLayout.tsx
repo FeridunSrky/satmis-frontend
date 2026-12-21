@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import type { ListingDetail } from '../types';
+import { BodyPartsReport } from './BodyPartsReport';
 import { ListingGallery } from './ListingGallery';
 import { ListingSpecs } from './ListingSpecs';
 
@@ -19,7 +20,7 @@ export function ListingDetailLayout({ listing, aside, className }: ListingDetail
       <div className="min-w-0 lg:col-start-1">
         <ListingGallery images={listing.images} title={listing.title} />
       </div>
-      <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-stretch">{aside}</div>
+      <div className="lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-stretch">{aside}</div>
       {listing.description && (
         <section aria-labelledby="description-title" className="min-w-0 lg:col-start-1">
           <h2 id="description-title" className="font-display text-2xl font-bold">
@@ -34,6 +35,7 @@ export function ListingDetailLayout({ listing, aside, className }: ListingDetail
         </h2>
         <ListingSpecs vehicle={listing.vehicle} />
       </section>
+      <BodyPartsReport bodyParts={listing.vehicle.bodyParts} />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import {
+  BODY_PART_CONDITIONS,
+  BODY_PARTS,
   BODY_TYPE_VALUES,
   CURRENCIES,
   FROM_WHO_VALUES,
@@ -117,6 +119,11 @@ export const listingFormSchema = z.object({
     fromWho: requiredChoice(FROM_WHO_VALUES, 'Kimden satıldığını seçin'),
     hasDamageRecord: z.boolean(),
     exchangeable: z.boolean(),
+    // An enum-keyed record requires every part; null ("not stated") is left out of the request
+    bodyParts: z
+      .record(z.enum(BODY_PARTS), z.enum(BODY_PART_CONDITIONS))
+      .nullable()
+      .transform((value) => value ?? undefined),
   }),
   // Filled from the image uploader right before validation; the order is the display order
   imageIds: z

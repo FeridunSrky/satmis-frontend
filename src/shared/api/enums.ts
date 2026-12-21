@@ -32,6 +32,23 @@ export const REPORT_REASONS = [
 ] as const;
 export const REPORT_STATUSES = ['OPEN', 'DISMISSED', 'ACTION_TAKEN'] as const;
 export const COMMENT_STATUSES = ['PENDING_APPROVAL', 'APPROVED', 'REJECTED'] as const;
+// Ordered as the backend returns them: front to back, then the left side, then the right side
+export const BODY_PARTS = [
+  'FRONT_BUMPER',
+  'HOOD',
+  'ROOF',
+  'TRUNK_LID',
+  'REAR_BUMPER',
+  'LEFT_FRONT_FENDER',
+  'LEFT_FRONT_DOOR',
+  'LEFT_REAR_DOOR',
+  'LEFT_REAR_FENDER',
+  'RIGHT_FRONT_FENDER',
+  'RIGHT_FRONT_DOOR',
+  'RIGHT_REAR_DOOR',
+  'RIGHT_REAR_FENDER',
+] as const;
+export const BODY_PART_CONDITIONS = ['ORIGINAL', 'LOCALLY_PAINTED', 'PAINTED', 'REPLACED'] as const;
 export const LISTING_SORTS = [
   'NEWEST',
   'OLDEST',
@@ -54,6 +71,8 @@ export type FromWho = (typeof FROM_WHO_VALUES)[number];
 export type ReportReason = (typeof REPORT_REASONS)[number];
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 export type CommentStatus = (typeof COMMENT_STATUSES)[number];
+export type BodyPart = (typeof BODY_PARTS)[number];
+export type BodyPartCondition = (typeof BODY_PART_CONDITIONS)[number];
 export type ListingSort = (typeof LISTING_SORTS)[number];
 /**
  * Same values as ListingSort, so the search URL parsing is shared; on the sold vehicles page
