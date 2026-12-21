@@ -1,4 +1,6 @@
 import type {
+  BodyPart,
+  BodyPartCondition,
   BodyType,
   CurrencyType,
   FromWho,
@@ -31,6 +33,9 @@ export interface ListingSummary {
   coverImageUrl: string | null;
 }
 
+/** Paint / replacement state of every body panel; always all 13 parts. */
+export type BodyPartConditions = Record<BodyPart, BodyPartCondition>;
+
 export interface ListingVehicle {
   brandId: number;
   brandName: string;
@@ -51,6 +56,8 @@ export interface ListingVehicle {
   fromWho: FromWho;
   hasDamageRecord: boolean;
   exchangeable: boolean;
+  /** `null`: the seller did not say. */
+  bodyParts: BodyPartConditions | null;
 }
 
 export interface ListingImage {
@@ -119,6 +126,8 @@ export interface ListingVehicleRequest {
   fromWho: FromWho;
   hasDamageRecord: boolean;
   exchangeable: boolean;
+  /** Left out when the seller does not say; on PUT that clears the stored value. */
+  bodyParts?: BodyPartConditions;
 }
 
 export interface ListingRequest {

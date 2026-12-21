@@ -7,6 +7,7 @@ import { ConfirmDialog, type ConfirmCopy } from '@/shared/components/ConfirmDial
 import { FormAlert } from '@/shared/components/FormAlert';
 import { useListingImages, type ExistingImage } from '../hooks/useListingImages';
 import { useListingSubmission } from '../hooks/useListingSubmission';
+import { BodyPartsSection } from './BodyPartsSection';
 import type { ListingRequest } from '../types';
 import { toListingRequest } from './listingFormMapping';
 import { listingFormSchema, type ListingFormInput } from './listingFormSchema';
@@ -79,6 +80,7 @@ export function ListingForm({
         <FormAlert message={errors.root?.server?.message} />
         <ListingInfoSection />
         <VehicleSection />
+        <BodyPartsSection />
         <LocationSection />
         <ListingImagesSection images={images} error={errors.imageIds?.message} />
         {Object.keys(errors).length > 0 && !errors.root && (

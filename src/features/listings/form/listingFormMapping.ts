@@ -27,6 +27,7 @@ export const EMPTY_LISTING_FORM: ListingFormInput = {
     fromWho: 'OWNER',
     hasDamageRecord: false,
     exchangeable: false,
+    bodyParts: null,
   },
   imageIds: [],
 };
@@ -55,6 +56,7 @@ export const LISTING_FORM_FIELDS: ReadonlyArray<Path<ListingFormInput>> = [
   'vehicle.fromWho',
   'vehicle.hasDamageRecord',
   'vehicle.exchangeable',
+  'vehicle.bodyParts',
   'imageIds',
 ];
 
@@ -91,6 +93,8 @@ export function toListingFormValues(listing: ListingDetail): ListingFormInput {
       fromWho: vehicle.fromWho,
       hasDamageRecord: vehicle.hasDamageRecord,
       exchangeable: vehicle.exchangeable,
+      // Loaded so the full-replace PUT does not clear it
+      bodyParts: vehicle.bodyParts,
     },
     imageIds: toExistingImages(listing).map((image) => image.id),
   };
