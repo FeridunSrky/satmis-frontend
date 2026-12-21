@@ -4,7 +4,13 @@ import type { PageResponse } from '@/shared/api/types';
 import { testUser } from './fixtures';
 import { apiUrl, server } from './server';
 
-export const OTHER_SELLER = { id: 99, firstName: 'Mehmet', lastName: 'Kaya', phone: '05559876543' };
+export const OTHER_SELLER = {
+  id: 99,
+  firstName: 'Mehmet',
+  lastName: 'Kaya',
+  phone: '05559876543',
+  phoneVerified: false,
+};
 
 export function buildListingSummary(overrides: Partial<ListingSummary> = {}): ListingSummary {
   return {
@@ -82,6 +88,7 @@ export const ownListingOverrides = {
     firstName: testUser.firstName,
     lastName: testUser.lastName,
     phone: testUser.phone,
+    phoneVerified: testUser.phoneVerified,
   },
 };
 

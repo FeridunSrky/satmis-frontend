@@ -7,7 +7,7 @@ import { PasswordField } from '@/shared/components/PasswordField';
 import { TextField } from '@/shared/components/TextField';
 import { useRetryCooldown } from '@/shared/hooks/useRetryCooldown';
 import { applyServerErrors } from '@/shared/lib/formServerErrors';
-import { PASSWORD_MIN_LENGTH } from '@/shared/lib/validation';
+import { PASSWORD_MIN_LENGTH, PHONE_PLACEHOLDER } from '@/shared/lib/validation';
 import { useRegister } from '../hooks/useAuthMutations';
 import { registerSchema } from '../schemas';
 
@@ -76,7 +76,7 @@ export function RegisterForm() {
         type="tel"
         autoComplete="tel"
         inputMode="tel"
-        placeholder="0532 123 45 67"
+        placeholder={PHONE_PLACEHOLDER}
         hint="Alıcılar ilanların için seni bu numaradan arar."
         error={errors.phone?.message}
         {...register('phone')}

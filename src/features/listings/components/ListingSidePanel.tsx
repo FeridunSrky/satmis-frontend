@@ -43,7 +43,11 @@ export function ListingSidePanel({ listing }: { listing: ListingDetail }) {
         <div className="col-span-2">
           <dt className="text-muted">Telefon</dt>
           <dd>
-            <SellerPhone listingId={listing.id} phone={listing.seller.phone} />
+            <SellerPhone
+              listingId={listing.id}
+              phone={listing.seller.phone}
+              phoneVerified={listing.seller.phoneVerified}
+            />
           </dd>
         </div>
       </dl>

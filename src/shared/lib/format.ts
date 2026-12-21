@@ -44,6 +44,15 @@ export function formatDateTime(isoTimestamp: string): string {
   return dateTimeFormatter.format(new Date(isoTimestamp));
 }
 
+const SECONDS_PER_MINUTE = 60;
+
+/** 179 → "2:59", for short countdowns. */
+export function formatCountdown(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / SECONDS_PER_MINUTE);
+  const seconds = totalSeconds % SECONDS_PER_MINUTE;
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
+
 const BYTES_PER_KB = 1024;
 const BYTES_PER_MB = BYTES_PER_KB * 1024;
 const fileSizeFormatter = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });

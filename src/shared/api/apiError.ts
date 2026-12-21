@@ -36,6 +36,9 @@ export type ApiError =
 export type ApiErrorCode =
   | 'PHONE_REQUIRED'
   | 'EMAIL_NOT_VERIFIED'
+  | 'PHONE_NOT_VERIFIED'
+  | 'PHONE_CODE_INVALID'
+  | 'PHONE_CODE_EXPIRED'
   | 'REFRESH_TOKEN_ROTATED'
   | 'IMAGE_LIMIT_REACHED'
   | 'IMAGE_NOT_UPLOADED'
@@ -53,6 +56,12 @@ export type ApiErrorCode =
 export const PHONE_REQUIRED_CODE: ApiErrorCode = 'PHONE_REQUIRED';
 /** Listing creation is refused until the user verifies their e-mail address. */
 export const EMAIL_NOT_VERIFIED_CODE: ApiErrorCode = 'EMAIL_NOT_VERIFIED';
+/** Listing creation and listing image uploads are refused until the phone is verified by SMS. */
+export const PHONE_NOT_VERIFIED_CODE: ApiErrorCode = 'PHONE_NOT_VERIFIED';
+/** Wrong SMS code; `message` tells how many attempts are left and the same code stays valid. */
+export const PHONE_CODE_INVALID_CODE: ApiErrorCode = 'PHONE_CODE_INVALID';
+/** No usable SMS code (expired, cancelled after 5 wrong tries, or the number changed): ask anew. */
+export const PHONE_CODE_EXPIRED_CODE: ApiErrorCode = 'PHONE_CODE_EXPIRED';
 /** A 401 on refresh because another tab rotated the cookie moments ago; the session is still valid. */
 export const REFRESH_TOKEN_ROTATED_CODE: ApiErrorCode = 'REFRESH_TOKEN_ROTATED';
 /** `complete` found no file in storage: the PUT never happened or failed. */

@@ -9,6 +9,8 @@ export interface UserResponse {
   role: Role;
   /** Unverified users can sign in and browse but cannot create listings. */
   emailVerified: boolean;
+  /** Proven by an SMS code; needed to create listings and upload listing images. */
+  phoneVerified: boolean;
 }
 
 // The refresh token travels only in the httpOnly `satmis_refresh` cookie, never in the body.

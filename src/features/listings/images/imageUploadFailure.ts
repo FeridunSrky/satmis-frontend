@@ -1,4 +1,9 @@
-import { HTTP_TOO_MANY_REQUESTS, toApiError, type ApiErrorCode } from '@/shared/api/apiError';
+import {
+  HTTP_TOO_MANY_REQUESTS,
+  PHONE_NOT_VERIFIED_CODE,
+  toApiError,
+  type ApiErrorCode,
+} from '@/shared/api/apiError';
 import { StorageUploadError } from '@/shared/api/uploadToStorage';
 import { ImagePreparationError } from '@/shared/lib/prepareImage';
 
@@ -33,9 +38,12 @@ export function toUploadFailure(error: unknown, invalidFile: InvalidFileRule): U
   if (apiError.code === invalidFile.invalidCode) {
     return { message: invalidFile.invalidMessage, retryable: false };
   }
-  // The *_LIMIT_REACHED codes, 400 and the e-mail/phone rules explain themselves and won't change on retry
+  // The *_LIMIT_REACHED codes, 400 and the e-mail/phone-number rules won't change on retry; a phone
+  // verification will, once the user enters the texted code
   const retryable =
-    apiError.status === HTTP_TOO_MANY_REQUESTS || apiError.status === HTTP_SERVICE_UNAVAILABLE;
+    apiError.status === HTTP_TOO_MANY_REQUESTS ||
+    apiError.status === HTTP_SERVICE_UNAVAILABLE ||
+    apiError.code === PHONE_NOT_VERIFIED_CODE;
   return { message: apiError.message, retryable };
 }
 

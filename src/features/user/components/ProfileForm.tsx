@@ -1,14 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { toApiError } from '@/shared/api/apiError';
 import type { UserResponse } from '@/shared/api/types';
 import { Button } from '@/shared/components/Button';
 import { FormAlert } from '@/shared/components/FormAlert';
+import { Notice } from '@/shared/components/Notice';
 import { TextField } from '@/shared/components/TextField';
 import { applyServerErrors } from '@/shared/lib/formServerErrors';
+import { PHONE_PLACEHOLDER } from '@/shared/lib/validation';
 import { useUpdateProfile } from '../hooks/useUserQueries';
 import { profileSchema, type ProfileFormInput } from '../schemas';
+import { PhoneVerificationStatus } from './PhoneVerificationStatus';
 
 const PROFILE_FIELDS = ['firstName', 'lastName', 'phone'] as const;
 
@@ -22,6 +26,7 @@ function toFormValues(user: UserResponse): ProfileFormInput {
 
 export function ProfileForm({ user }: ProfileFormProps) {
   const updateProfile = useUpdateProfile();
+  const [hasNewUnverifiedPhone, setHasNewUnverifiedPhone] = useState(false);
   const {
     register,
     handleSubmit,
@@ -39,6 +44,8 @@ export function ProfileForm({ user }: ProfileFormProps) {
     try {
       const updatedUser = await updateProfile.mutateAsync(values);
       reset(toFormValues(updatedUser));
+      // The backend drops the verification only when the number really changed
+      setHasNewUnverifiedPhone(updatedUser.phone !== user.phone && !updatedUser.phoneVerified);
       toast.success('Profil bilgileriniz kaydedildi');
     } catch (error) {
       applyServerErrors(toApiError(error), setError, { formFields: PROFILE_FIELDS });
@@ -74,11 +81,17 @@ export function ProfileForm({ user }: ProfileFormProps) {
         type="tel"
         autoComplete="tel"
         inputMode="tel"
-        placeholder="0532 123 45 67"
+        placeholder={PHONE_PLACEHOLDER}
         hint="Giriş yapmış alıcılar ilanlarında bu numarayı görür."
         error={errors.phone?.message}
         {...register('phone')}
       />
+      <PhoneVerificationStatus user={user} />
+      {hasNewUnverifiedPhone && (
+        <output className="block">
+          <Notice title="Numaranız değişti, ilan verebilmek için yeni numaranızı doğrulayın" />
+        </output>
+      )}
       <div className="flex justify-end">
         <Button type="submit" disabled={isSubmitting || !isDirty}>
           {isSubmitting ? 'Gönderiliyor...' : 'Değişiklikleri kaydet'}
