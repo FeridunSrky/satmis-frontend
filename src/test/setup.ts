@@ -3,6 +3,7 @@ import { cleanup, configure } from '@testing-library/react';
 import { toast } from 'sonner';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { useAuthStore } from '@/features/auth/authStore';
+import { usePhoneVerificationStore } from '@/features/auth/phoneVerificationStore';
 import { server } from './server';
 
 // Pages are lazy-loaded; on a cold run, or on a busy machine, the first import can take seconds
@@ -21,6 +22,7 @@ afterEach(() => {
   server.resetHandlers();
   window.localStorage.clear();
   useAuthStore.setState({ status: 'bootstrapping', user: null, accessToken: null });
+  usePhoneVerificationStore.setState({ isOpen: false });
 });
 
 afterAll(() => server.close());
