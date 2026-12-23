@@ -41,7 +41,7 @@ export function SaleForm({ listing, form, onSubmit, onCancel }: SaleFormProps) {
         label={`Satış fiyatı (${CURRENCY_LABELS[listing.currency]})`}
         inputMode="decimal"
         autoComplete="off"
-        hint={`İlan fiyatının %80'i ile %110'u arasında olmalı: ${range}`}
+        hint={`İlan fiyatının %80'i ile %100'ü arasında olmalı: ${range}`}
         error={errors.salePrice?.message}
         {...register('salePrice')}
       />

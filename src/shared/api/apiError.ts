@@ -70,7 +70,7 @@ export const IMAGE_NOT_UPLOADED_CODE: ApiErrorCode = 'IMAGE_NOT_UPLOADED';
 export const IMAGE_INVALID_CODE: ApiErrorCode = 'IMAGE_INVALID';
 /** A listing save referenced an image that is gone, unfinished or not the user's. */
 export const IMAGE_NOT_AVAILABLE_CODE: ApiErrorCode = 'IMAGE_NOT_AVAILABLE';
-/** The sale price is outside 80–110 % of the listing price; `message` states the range. */
+/** The sale price is outside 80–100 % of the listing price; `message` states the range. */
 export const SALE_PRICE_OUT_OF_RANGE_CODE: ApiErrorCode = 'SALE_PRICE_OUT_OF_RANGE';
 /** The user already used both comments allowed per listing; deleted and rejected ones count. */
 export const COMMENT_LIMIT_REACHED_CODE: ApiErrorCode = 'COMMENT_LIMIT_REACHED';

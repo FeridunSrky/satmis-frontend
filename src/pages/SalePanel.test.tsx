@@ -10,7 +10,7 @@ import { buildListingDetail, ownListingOverrides } from '@/test/listingFixtures'
 import { renderApp, signInAs } from '@/test/renderApp';
 import { apiUrl, server } from '@/test/server';
 
-const OUT_OF_RANGE_MESSAGE = 'Satış fiyatı 600.000 ile 825.000 arasında olmalıdır';
+const OUT_OF_RANGE_MESSAGE = 'Satış fiyatı 600.000 ile 750.000 arasında olmalıdır';
 
 function ownListing(overrides: Partial<ListingDetail> = {}): ListingDetail {
   return buildListingDetail({ ...ownListingOverrides, price: 750000, version: 3, ...overrides });
@@ -63,8 +63,8 @@ describe('sale panel', () => {
     const panel = await openSalePanel(user);
     expect(state.saleBodies).toEqual([]);
     expect(within(panel).getByLabelText(/^Satış fiyatı/)).toHaveValue('750000');
-    expect(within(panel).getByText(/%80'i ile %110'u arasında olmalı/)).toHaveTextContent(
-      `${formatPrice(600000, 'TRY')} – ${formatPrice(825000, 'TRY')}`,
+    expect(within(panel).getByText(/%80'i ile %100'ü arasında olmalı/)).toHaveTextContent(
+      `${formatPrice(600000, 'TRY')} – ${formatPrice(750000, 'TRY')}`,
     );
 
     await typeSalePrice(user, '500000');
