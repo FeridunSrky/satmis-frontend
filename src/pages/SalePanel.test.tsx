@@ -6,11 +6,18 @@ import type { ListingDetail, ListingSale } from '@/features/listings/types';
 import { formatPrice } from '@/shared/lib/format';
 import { confirmDialog } from '@/test/dialogHelpers';
 import { buildErrorResponse } from '@/test/fixtures';
-import { buildListingDetail, ownListingOverrides } from '@/test/listingFixtures';
+import {
+  buildListingDetail,
+  buildListingSummary,
+  buildPage,
+  ownListingOverrides,
+} from '@/test/listingFixtures';
 import { renderApp, signInAs } from '@/test/renderApp';
 import { apiUrl, server } from '@/test/server';
 
 const OUT_OF_RANGE_MESSAGE = 'Satış fiyatı 600.000 ile 750.000 arasında olmalıdır';
+const RELIST_REFUSED_MESSAGE =
+  'Satış kaydı yönetici tarafından gizlendiği için ilan tekrar yayına alınamaz';
 
 function ownListing(overrides: Partial<ListingDetail> = {}): ListingDetail {
   return buildListingDetail({ ...ownListingOverrides, price: 750000, version: 3, ...overrides });
@@ -146,11 +153,11 @@ describe('sale panel', () => {
 });
 
 describe('sold listing for its owner', () => {
-  it('relist_afterConfirming_deletesTheSale_andShowsTheHiddenWarningBefore', async () => {
+  it('relist_afterConfirming_deletesTheSale', async () => {
     let deleteCount = 0;
     server.use(
       mockHttp.get(apiUrl('/listings/7'), () =>
-        HttpResponse.json(ownListing({ status: 'SOLD', sale: { ...sale, hidden: true } })),
+        HttpResponse.json(ownListing({ status: 'SOLD', sale })),
       ),
       mockHttp.delete(apiUrl('/listings/7/sale'), () => {
         deleteCount += 1;
@@ -161,13 +168,11 @@ describe('sold listing for its owner', () => {
     const user = userEvent.setup();
 
     const card = await screen.findByRole('region', { name: 'Satış bilgisi' });
-    expect(card).toHaveTextContent(
-      'Bu satış yönetici tarafından satılmış araçlar sayfasından kaldırıldı.',
-    );
     expect(card).toHaveTextContent(formatPrice(720000, 'TRY'));
     expect(card).toHaveTextContent('Pazarlıkla anlaştık');
     expect(screen.queryByRole('link', { name: 'Düzenle' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Sil' })).not.toBeInTheDocument();
+    expect(screen.getByText(/önce tekrar yayına alın/)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Tekrar yayına al' }));
     expect(screen.getByRole('alertdialog')).toHaveTextContent('Satış kaydı silinecek');
@@ -176,5 +181,65 @@ describe('sold listing for its owner', () => {
 
     await waitFor(() => expect(deleteCount).toBe(1));
     expect(await screen.findByText('İlan tekrar yayında')).toBeInTheDocument();
+  });
+
+  it('saleHiddenByAdmin_showsTheWarning_andOffersNoRelist', async () => {
+    server.use(
+      mockHttp.get(apiUrl('/listings/7'), () =>
+        HttpResponse.json(ownListing({ status: 'SOLD', sale: { ...sale, hidden: true } })),
+      ),
+    );
+    renderApp('/ilan/7');
+
+    const card = await screen.findByRole('region', { name: 'Satış bilgisi' });
+    expect(card).toHaveTextContent(
+      'Bu satış yönetici tarafından satılmış araçlar sayfasından kaldırıldı.',
+    );
+    expect(screen.getByText(/tekrar yayına alınamaz ve silinemez/)).toBeInTheDocument();
+    expect(screen.queryByText(/önce tekrar yayına alın/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Tekrar yayına al' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sil' })).not.toBeInTheDocument();
+  });
+
+  it('saleHiddenAfterPageLoad_showsTheBackendMessage_andRemovesTheRelistButton', async () => {
+    let isHidden = false;
+    server.use(
+      mockHttp.get(apiUrl('/listings/7'), () =>
+        HttpResponse.json(ownListing({ status: 'SOLD', sale: { ...sale, hidden: isHidden } })),
+      ),
+      mockHttp.delete(apiUrl('/listings/7/sale'), () =>
+        HttpResponse.json(buildErrorResponse(422, RELIST_REFUSED_MESSAGE), { status: 422 }),
+      ),
+    );
+    renderApp('/ilan/7');
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole('button', { name: 'Tekrar yayına al' }));
+    isHidden = true;
+    await confirmDialog(user, 'Tekrar yayına al');
+
+    expect(await screen.findByText(RELIST_REFUSED_MESSAGE)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Tekrar yayına al' })).not.toBeInTheDocument(),
+    );
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it('hiddenSaleRelistedFromMyListings_showsTheBackendMessage', async () => {
+    server.use(
+      mockHttp.get(apiUrl('/users/me/listings'), () =>
+        HttpResponse.json(buildPage([buildListingSummary({ status: 'SOLD' })])),
+      ),
+      mockHttp.delete(apiUrl('/listings/7/sale'), () =>
+        HttpResponse.json(buildErrorResponse(422, RELIST_REFUSED_MESSAGE), { status: 422 }),
+      ),
+    );
+    renderApp('/ilanlarim');
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole('button', { name: 'Tekrar yayına al' }));
+    await confirmDialog(user, 'Tekrar yayına al');
+
+    expect(await screen.findByText(RELIST_REFUSED_MESSAGE)).toBeInTheDocument();
   });
 });

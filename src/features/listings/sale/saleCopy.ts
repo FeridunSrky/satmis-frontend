@@ -13,6 +13,8 @@ export const STALE_LISTING_MESSAGE =
 export const HIDDEN_SALE_WARNING =
   'Bu satış yönetici tarafından satılmış araçlar sayfasından kaldırıldı.';
 export const SOLD_NOT_DELETABLE_HINT = 'Satılmış ilan silinemez; önce tekrar yayına alın.';
+export const HIDDEN_SALE_LOCKED_HINT =
+  'Satış kaydı yönetici tarafından gizlendiği için ilan tekrar yayına alınamaz ve silinemez.';
 
 export function saleConfirm(salePrice: number, currency: CurrencyType): ConfirmCopy {
   return {

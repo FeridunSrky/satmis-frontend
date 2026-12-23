@@ -10,7 +10,12 @@ import {
   useChangeListingStatus,
   useDeleteListing,
 } from '../hooks/useListingMutations';
-import { RELIST_CONFIRM, RELISTED_MESSAGE, SOLD_NOT_DELETABLE_HINT } from '../sale/saleCopy';
+import {
+  HIDDEN_SALE_LOCKED_HINT,
+  RELIST_CONFIRM,
+  RELISTED_MESSAGE,
+  SOLD_NOT_DELETABLE_HINT,
+} from '../sale/saleCopy';
 import { SalePanel } from '../sale/SalePanel';
 import {
   canDeleteListing,
@@ -19,9 +24,11 @@ import {
   getStatusActions,
   type StatusAction,
 } from '../statusTransitions';
+import type { ListingDetail } from '../types';
 
 interface OwnerActionsProps {
-  listing: { id: number; title: string; status: ListingStatus };
+  /** `sale` is only known on the detail; list rows leave it out and rely on the backend's 422. */
+  listing: { id: number; title: string; status: ListingStatus; sale?: ListingDetail['sale'] };
   onDeleted?: () => void;
   layout?: 'row' | 'stack';
 }
@@ -48,6 +55,7 @@ export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerAction
   const cancelSale = useCancelListingSale();
   const deleteListing = useDeleteListing();
   const isBusy = changeStatus.isPending || cancelSale.isPending || deleteListing.isPending;
+  const isSaleHidden = listing.sale?.hidden ?? false;
   const close = () => setPendingAction(null);
 
   // Every confirmed action ends the same way: dialog closed, success or error toast
@@ -109,7 +117,7 @@ export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerAction
           Satıldı olarak işaretle
         </Button>
       )}
-      {listing.status === 'SOLD' && (
+      {listing.status === 'SOLD' && !isSaleHidden && (
         <Button variant="secondary" disabled={isBusy} onClick={() => setPendingAction('relist')}>
           Tekrar yayına al
         </Button>
@@ -124,7 +132,9 @@ export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerAction
           Sil
         </Button>
       ) : (
-        <p className="text-sm text-muted">{SOLD_NOT_DELETABLE_HINT}</p>
+        <p className="text-sm text-muted">
+          {isSaleHidden ? HIDDEN_SALE_LOCKED_HINT : SOLD_NOT_DELETABLE_HINT}
+        </p>
       )}
       {pendingAction === 'sell' ? (
         <SalePanel listingId={listing.id} onClose={close} />
