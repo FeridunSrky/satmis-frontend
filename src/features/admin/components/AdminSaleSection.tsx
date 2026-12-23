@@ -1,12 +1,13 @@
 import { SaleFacts } from '@/features/listings/sale/SaleFacts';
 import type { ListingDetail } from '@/features/listings/types';
 import { HideSaleAction } from './HideSaleAction';
+import { UnhideSaleAction } from './UnhideSaleAction';
 
 interface AdminSaleSectionProps {
   listing: Pick<ListingDetail, 'id' | 'price' | 'currency' | 'sale'>;
 }
 
-/** A sold listing under review: its recorded sale, and hiding it unless that already happened. */
+/** A sold listing under review: its recorded sale, and hiding or unhiding it. */
 export function AdminSaleSection({ listing }: AdminSaleSectionProps) {
   const { sale } = listing;
   if (!sale) {
@@ -31,7 +32,11 @@ export function AdminSaleSection({ listing }: AdminSaleSectionProps) {
         soldAt={sale.soldAt}
         note={sale.note}
       />
-      {!sale.hidden && <HideSaleAction listingId={listing.id} />}
+      {sale.hidden ? (
+        <UnhideSaleAction listingId={listing.id} />
+      ) : (
+        <HideSaleAction listingId={listing.id} />
+      )}
     </section>
   );
 }

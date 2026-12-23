@@ -71,6 +71,7 @@ export function ListingSidePanel({ listing }: { listing: ListingDetail }) {
           <div className="mt-4">
             <OwnerActions
               listing={listing}
+              isSaleHidden={listing.sale?.hidden ?? false}
               layout="stack"
               onDeleted={() => navigate('/ilanlarim', { replace: true })}
             />

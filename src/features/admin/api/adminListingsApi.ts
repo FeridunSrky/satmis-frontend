@@ -33,8 +33,14 @@ export async function rejectListing(
   return response.data;
 }
 
-/** Removes the sale from the sold vehicles page; the listing stays SOLD. Cannot be undone. */
+/** Removes the sale from the sold vehicles page; the listing stays SOLD. */
 export async function hideSoldVehicle(listingId: number): Promise<ListingDetail> {
   const response = await http.post<ListingDetail>(`/admin/sold-vehicles/${listingId}/hide`);
+  return response.data;
+}
+
+/** Puts a hidden sale back on the sold vehicles page with its original price and date. */
+export async function unhideSoldVehicle(listingId: number): Promise<ListingDetail> {
+  const response = await http.post<ListingDetail>(`/admin/sold-vehicles/${listingId}/unhide`);
   return response.data;
 }

@@ -34,7 +34,7 @@ export function MyListingsPage() {
             <ListingCard
               listing={listing}
               showStatus
-              actions={<OwnerActions listing={listing} />}
+              actions={<OwnerActions listing={listing} isSaleHidden={listing.saleHidden} />}
             />
           )}
           empty={

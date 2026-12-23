@@ -25,10 +25,17 @@ export function catalogAddConfirm(name: string): ConfirmCopy {
 
 export const HIDE_SALE_CONFIRM: ConfirmCopy = {
   title: 'Satış gizlensin mi?',
-  description:
-    'Bu satış satılmış araçlar sayfasından kaldırılacak. İlan satılmış olarak kalır. Geri alınamaz.',
+  description: 'Bu satış satılmış araçlar sayfasından kaldırılacak. İlan satılmış olarak kalır.',
   confirmLabel: 'Satışı gizle',
   tone: 'danger',
+};
+
+export const UNHIDE_SALE_CONFIRM: ConfirmCopy = {
+  title: 'Gizleme kaldırılsın mı?',
+  description:
+    'Satış aynı fiyat ve tarihle satılmış araçlar sayfasında yeniden görünecek. Sahibi ilanı tekrar yayına alabilecek.',
+  confirmLabel: 'Gizlemeyi kaldır',
+  tone: 'primary',
 };
 
 export const APPROVE_COMMENT_CONFIRM: ConfirmCopy = {

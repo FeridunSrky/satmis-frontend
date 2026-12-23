@@ -162,6 +162,7 @@ describe('sold vehicle detail', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Satışı gizle' }));
     expect(screen.getByRole('alertdialog')).toHaveTextContent('İlan satılmış olarak kalır.');
+    expect(screen.getByRole('alertdialog')).not.toHaveTextContent('Geri alınamaz');
     expect(hideCount).toBe(0);
     await confirmDialog(user, 'Satışı gizle');
 

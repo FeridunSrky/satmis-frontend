@@ -166,4 +166,53 @@ describe('admin listing review', () => {
     expect(await screen.findByText('Fiyat gerçekçi değil')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Onayla|Reddet|Yayından kaldır/ })).toBeNull();
   });
+
+  it('hiddenSale_unhidesAfterConfirming_andTheBadgeDisappears', async () => {
+    const sale = { salePrice: 600000, note: null, soldAt: '2026-11-01T10:00:00Z', hidden: true };
+    const state = mockReviewedListing({ status: 'SOLD', sale });
+    let unhideCount = 0;
+    server.use(
+      mockHttp.post(apiUrl('/admin/sold-vehicles/7/unhide'), () => {
+        unhideCount += 1;
+        state.listing = { ...state.listing, sale: { ...sale, hidden: false } };
+        return HttpResponse.json(state.listing);
+      }),
+    );
+    renderApp('/admin/ilanlar/7');
+    const user = userEvent.setup();
+
+    expect(await screen.findByText('Gizlendi')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Satışı gizle' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Gizlemeyi kaldır' }));
+    expect(unhideCount).toBe(0);
+    await confirmDialog(user, 'Gizlemeyi kaldır');
+
+    expect(
+      await screen.findByText('Satış satılmış araçlar sayfasında yeniden görünüyor'),
+    ).toBeInTheDocument();
+    expect(unhideCount).toBe(1);
+    expect(screen.queryByText('Gizlendi')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Satışı gizle' })).toBeInTheDocument();
+  });
+
+  it('unhideRefused_showsTheBackendMessage', async () => {
+    const message = 'Sadece satılmış ilanın satış kaydındaki gizleme kaldırılabilir';
+    mockReviewedListing({
+      status: 'SOLD',
+      sale: { salePrice: 600000, note: null, soldAt: '2026-11-01T10:00:00Z', hidden: true },
+    });
+    server.use(
+      mockHttp.post(apiUrl('/admin/sold-vehicles/7/unhide'), () =>
+        HttpResponse.json(buildErrorResponse(422, message), { status: 422 }),
+      ),
+    );
+    renderApp('/admin/ilanlar/7');
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole('button', { name: 'Gizlemeyi kaldır' }));
+    await confirmDialog(user, 'Gizlemeyi kaldır');
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
 });

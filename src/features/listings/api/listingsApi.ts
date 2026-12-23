@@ -8,6 +8,7 @@ import type {
   ListingRequest,
   ListingSearchQuery,
   ListingSummary,
+  OwnListingSummary,
   MarkSoldRequest,
 } from '../types';
 
@@ -73,8 +74,8 @@ export async function deleteListing(listingId: number): Promise<void> {
   await http.delete(`/listings/${listingId}`);
 }
 
-export async function getMyListings(query: PageQuery): Promise<PageResponse<ListingSummary>> {
-  const response = await http.get<PageResponse<ListingSummary>>('/users/me/listings', {
+export async function getMyListings(query: PageQuery): Promise<PageResponse<OwnListingSummary>> {
+  const response = await http.get<PageResponse<OwnListingSummary>>('/users/me/listings', {
     params: query,
   });
   return response.data;

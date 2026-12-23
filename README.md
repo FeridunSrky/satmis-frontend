@@ -47,7 +47,7 @@ Built with React 19, TypeScript (strict) and TanStack Query against a Spring Boo
   to approve, reject or unpublish a listing with a written reason, a report queue with a review page
   to dismiss the reports or take the listing down, a user list with e-mail search and
   block/unblock, and catalog management for adding brands, models and series. Admins can also hide
-  a sale from the sold vehicles page.
+  a sale from the sold vehicles page and undo that.
 
 ## Engineering highlights
 

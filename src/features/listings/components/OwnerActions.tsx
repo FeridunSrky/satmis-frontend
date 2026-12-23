@@ -24,11 +24,11 @@ import {
   getStatusActions,
   type StatusAction,
 } from '../statusTransitions';
-import type { ListingDetail } from '../types';
 
 interface OwnerActionsProps {
-  /** `sale` is only known on the detail; list rows leave it out and rely on the backend's 422. */
-  listing: { id: number; title: string; status: ListingStatus; sale?: ListingDetail['sale'] };
+  listing: { id: number; title: string; status: ListingStatus };
+  /** An admin hid the sale: the backend then refuses to relist until it is unhidden. */
+  isSaleHidden: boolean;
   onDeleted?: () => void;
   layout?: 'row' | 'stack';
 }
@@ -49,13 +49,17 @@ function isStatusAction(action: PendingAction | null): action is StatusAction {
   return typeof action === 'object' && action !== null;
 }
 
-export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerActionsProps) {
+export function OwnerActions({
+  listing,
+  isSaleHidden,
+  onDeleted,
+  layout = 'row',
+}: OwnerActionsProps) {
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const changeStatus = useChangeListingStatus();
   const cancelSale = useCancelListingSale();
   const deleteListing = useDeleteListing();
   const isBusy = changeStatus.isPending || cancelSale.isPending || deleteListing.isPending;
-  const isSaleHidden = listing.sale?.hidden ?? false;
   const close = () => setPendingAction(null);
 
   // Every confirmed action ends the same way: dialog closed, success or error toast

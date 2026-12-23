@@ -8,7 +8,7 @@ import { confirmDialog } from '@/test/dialogHelpers';
 import { createTestPhoto, installImageFakes, mockImageBackend } from '@/test/imageMocks';
 import {
   buildListingDetail,
-  buildListingSummary,
+  buildOwnListingSummary,
   buildPage,
   mockCatalog,
   ownListingOverrides,
@@ -187,12 +187,12 @@ describe('my listings', () => {
       mockHttp.get(apiUrl('/users/me/listings'), () =>
         HttpResponse.json(
           buildPage([
-            buildListingSummary({
+            buildOwnListingSummary({
               id: 1,
               title: 'Bekleyen ilan başlığı',
               status: 'PENDING_APPROVAL',
             }),
-            buildListingSummary({ id: 2, title: 'Reddedilen ilan başlığı', status: 'REJECTED' }),
+            buildOwnListingSummary({ id: 2, title: 'Reddedilen ilan başlığı', status: 'REJECTED' }),
           ]),
         ),
       ),

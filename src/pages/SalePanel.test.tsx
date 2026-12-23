@@ -8,7 +8,7 @@ import { confirmDialog } from '@/test/dialogHelpers';
 import { buildErrorResponse } from '@/test/fixtures';
 import {
   buildListingDetail,
-  buildListingSummary,
+  buildOwnListingSummary,
   buildPage,
   ownListingOverrides,
 } from '@/test/listingFixtures';
@@ -225,10 +225,13 @@ describe('sold listing for its owner', () => {
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
   });
 
-  it('hiddenSaleRelistedFromMyListings_showsTheBackendMessage', async () => {
+  it('saleHiddenAfterMyListingsLoaded_showsTheBackendMessage_andRemovesTheRelistButton', async () => {
+    let isHidden = false;
     server.use(
       mockHttp.get(apiUrl('/users/me/listings'), () =>
-        HttpResponse.json(buildPage([buildListingSummary({ status: 'SOLD' })])),
+        HttpResponse.json(
+          buildPage([buildOwnListingSummary({ status: 'SOLD', saleHidden: isHidden })]),
+        ),
       ),
       mockHttp.delete(apiUrl('/listings/7/sale'), () =>
         HttpResponse.json(buildErrorResponse(422, RELIST_REFUSED_MESSAGE), { status: 422 }),
@@ -238,8 +241,44 @@ describe('sold listing for its owner', () => {
     const user = userEvent.setup();
 
     await user.click(await screen.findByRole('button', { name: 'Tekrar yayına al' }));
+    isHidden = true;
     await confirmDialog(user, 'Tekrar yayına al');
 
     expect(await screen.findByText(RELIST_REFUSED_MESSAGE)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Tekrar yayına al' })).not.toBeInTheDocument(),
+    );
+  });
+
+  it('myListings_offersRelistOnlyWhereTheSaleIsNotHidden', async () => {
+    server.use(
+      mockHttp.get(apiUrl('/users/me/listings'), () =>
+        HttpResponse.json(
+          buildPage([
+            buildOwnListingSummary({
+              id: 7,
+              title: 'Gizli satış',
+              status: 'SOLD',
+              saleHidden: true,
+            }),
+            buildOwnListingSummary({ id: 8, title: 'Açık satış', status: 'SOLD' }),
+          ]),
+        ),
+      ),
+    );
+    renderApp('/ilanlarim');
+
+    const [hiddenCard, visibleCard] = await screen.findAllByRole('article');
+    if (!hiddenCard || !visibleCard) {
+      throw new Error('Expected two listing cards');
+    }
+    expect(hiddenCard).toHaveTextContent('Gizli satış');
+    expect(hiddenCard).toHaveTextContent(/tekrar yayına alınamaz ve silinemez/);
+    expect(
+      within(hiddenCard).queryByRole('button', { name: 'Tekrar yayına al' }),
+    ).not.toBeInTheDocument();
+    expect(
+      within(visibleCard).getByRole('button', { name: 'Tekrar yayına al' }),
+    ).toBeInTheDocument();
   });
 });
