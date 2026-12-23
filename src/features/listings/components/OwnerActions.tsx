@@ -10,7 +10,12 @@ import {
   useChangeListingStatus,
   useDeleteListing,
 } from '../hooks/useListingMutations';
-import { RELIST_CONFIRM, RELISTED_MESSAGE, SOLD_NOT_DELETABLE_HINT } from '../sale/saleCopy';
+import {
+  HIDDEN_SALE_LOCKED_HINT,
+  RELIST_CONFIRM,
+  RELISTED_MESSAGE,
+  SOLD_NOT_DELETABLE_HINT,
+} from '../sale/saleCopy';
 import { SalePanel } from '../sale/SalePanel';
 import {
   canDeleteListing,
@@ -22,6 +27,8 @@ import {
 
 interface OwnerActionsProps {
   listing: { id: number; title: string; status: ListingStatus };
+  /** An admin hid the sale: the backend then refuses to relist until it is unhidden. */
+  isSaleHidden: boolean;
   onDeleted?: () => void;
   layout?: 'row' | 'stack';
 }
@@ -42,7 +49,12 @@ function isStatusAction(action: PendingAction | null): action is StatusAction {
   return typeof action === 'object' && action !== null;
 }
 
-export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerActionsProps) {
+export function OwnerActions({
+  listing,
+  isSaleHidden,
+  onDeleted,
+  layout = 'row',
+}: OwnerActionsProps) {
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const changeStatus = useChangeListingStatus();
   const cancelSale = useCancelListingSale();
@@ -109,7 +121,7 @@ export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerAction
           Satıldı olarak işaretle
         </Button>
       )}
-      {listing.status === 'SOLD' && (
+      {listing.status === 'SOLD' && !isSaleHidden && (
         <Button variant="secondary" disabled={isBusy} onClick={() => setPendingAction('relist')}>
           Tekrar yayına al
         </Button>
@@ -124,7 +136,9 @@ export function OwnerActions({ listing, onDeleted, layout = 'row' }: OwnerAction
           Sil
         </Button>
       ) : (
-        <p className="text-sm text-muted">{SOLD_NOT_DELETABLE_HINT}</p>
+        <p className="text-sm text-muted">
+          {isSaleHidden ? HIDDEN_SALE_LOCKED_HINT : SOLD_NOT_DELETABLE_HINT}
+        </p>
       )}
       {pendingAction === 'sell' ? (
         <SalePanel listingId={listing.id} onClose={close} />

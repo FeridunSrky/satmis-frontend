@@ -50,8 +50,17 @@ export function useMarkListingSold(listingId: number) {
 }
 
 export function useCancelListingSale() {
+  const queryClient = useQueryClient();
   const storeListing = useStoreUpdatedListing();
-  return useMutation({ mutationFn: cancelListingSale, onSuccess: storeListing });
+  return useMutation({
+    mutationFn: cancelListingSale,
+    onSuccess: storeListing,
+    // Refused e.g. because an admin hid the sale meanwhile; the page then shows the current state
+    onError: (_error, listingId) => {
+      void queryClient.invalidateQueries({ queryKey: listingKeys.detail(listingId) });
+      void queryClient.invalidateQueries({ queryKey: listingKeys.mineAll() });
+    },
+  });
 }
 
 export function useDeleteListing() {

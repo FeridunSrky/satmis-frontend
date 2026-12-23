@@ -33,6 +33,12 @@ export interface ListingSummary {
   coverImageUrl: string | null;
 }
 
+/** A row of the owner's own list; no other list says whether the sale is hidden. */
+export interface OwnListingSummary extends ListingSummary {
+  /** An admin hid the sale, so the listing cannot be relisted; always false unless SOLD. */
+  saleHidden: boolean;
+}
+
 /** Paint / replacement state of every body panel; always all 13 parts. */
 export type BodyPartConditions = Record<BodyPart, BodyPartCondition>;
 

@@ -8,6 +8,7 @@ import {
   getAdminListings,
   hideSoldVehicle,
   rejectListing,
+  unhideSoldVehicle,
 } from '../api/adminListingsApi';
 import { adminKeys } from '../adminKeys';
 
@@ -70,6 +71,14 @@ export function useHideSoldVehicle() {
   const invalidate = useInvalidateAfterReview();
   return useMutation({
     mutationFn: hideSoldVehicle,
+    onSuccess: (listing) => invalidate(listing.id),
+  });
+}
+
+export function useUnhideSoldVehicle() {
+  const invalidate = useInvalidateAfterReview();
+  return useMutation({
+    mutationFn: unhideSoldVehicle,
     onSuccess: (listing) => invalidate(listing.id),
   });
 }

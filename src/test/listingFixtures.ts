@@ -1,5 +1,5 @@
 import { http as mockHttp, HttpResponse } from 'msw/http';
-import type { ListingDetail, ListingSummary } from '@/features/listings/types';
+import type { ListingDetail, ListingSummary, OwnListingSummary } from '@/features/listings/types';
 import type { PageResponse } from '@/shared/api/types';
 import { testUser } from './fixtures';
 import { apiUrl, server } from './server';
@@ -32,6 +32,12 @@ export function buildListingSummary(overrides: Partial<ListingSummary> = {}): Li
     coverImageUrl: null,
     ...overrides,
   };
+}
+
+export function buildOwnListingSummary(
+  overrides: Partial<OwnListingSummary> = {},
+): OwnListingSummary {
+  return { ...buildListingSummary(), saleHidden: false, ...overrides };
 }
 
 export function buildListingDetail(overrides: Partial<ListingDetail> = {}): ListingDetail {

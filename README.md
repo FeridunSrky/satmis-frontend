@@ -26,7 +26,7 @@ Built with React 19, TypeScript (strict) and TanStack Query against a Spring Boo
   an edit will send the listing back to review, the confirmation says so.
 - **Marking as sold**: a sale panel prefills the asking price and accepts a sale price within
   80–110 % of it (the backend's rule), then asks for a final confirmation. A sold listing shows its
-  sale and can be relisted, but can no longer be edited or deleted.
+  sale and can be relisted (unless an admin hid the sale), but can no longer be edited or deleted.
 - **Sold vehicles** (`/satilmis-araclar`): browse completed sales with the same filters as the
   listings (the price filter applies to the sale price), sorted by sale date, sale price, year or
   mileage. A summary shows, per currency, how many cars sold and their average, lowest and highest
@@ -47,7 +47,7 @@ Built with React 19, TypeScript (strict) and TanStack Query against a Spring Boo
   to approve, reject or unpublish a listing with a written reason, a report queue with a review page
   to dismiss the reports or take the listing down, a user list with e-mail search and
   block/unblock, and catalog management for adding brands, models and series. Admins can also hide
-  a sale from the sold vehicles page.
+  a sale from the sold vehicles page and undo that.
 
 ## Engineering highlights
 
