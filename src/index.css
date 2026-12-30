@@ -183,25 +183,11 @@
   }
 }
 
-@utility car-shadow {
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.35) 60%, transparent);
-}
+/* Without motion the track rests at its start: a row of cars waiting on the road */
+@utility convoy-track {
+  animation: convoy-drive var(--convoy-duration) linear infinite;
 
-/* Without motion the track rests at its start: a parked row of cars */
-@utility convoy {
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-
-  & .convoy-track {
-    animation: convoy-drive var(--convoy-duration) linear infinite;
-  }
-
-  & .convoy-wheel {
-    position: absolute;
-    border-radius: 9999px;
-    animation: wheel-spin var(--wheel-duration) linear infinite;
-  }
-
-  &[data-paused='true'] :is(.convoy-track, .convoy-wheel) {
+  &[data-paused='true'] {
     animation-play-state: paused;
   }
 }
@@ -212,11 +198,5 @@
   }
   to {
     transform: translateX(0);
-  }
-}
-
-@keyframes wheel-spin {
-  to {
-    transform: rotate(360deg);
   }
 }

@@ -27,13 +27,14 @@ export function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-asphalt text-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-14 pb-10 sm:pt-20 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:pb-16">
+      <section className="relative overflow-hidden bg-asphalt text-white [--metre:max(2.6rem,3.84vw)]">
+        <CarConvoy />
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pt-14 pb-[calc(var(--metre)*5.4)] sm:pt-20 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
             <h1 className="max-w-xl font-display text-5xl leading-[0.95] font-bold tracking-tight sm:text-7xl">
               Sıradaki aracın bu yolun üstünde.
             </h1>
-            <p className="mt-6 max-w-md text-lg text-white/75">
+            <p className="mt-6 max-w-md text-lg text-white/85">
               Sahibinden, galeriden ve yetkili bayiden satılık araçları marka, model ve kasa tipine
               göre karşılaştır.
             </p>
@@ -60,7 +61,6 @@ export function HomePage() {
             />
           </div>
         </div>
-        <CarConvoy />
       </section>
 
       <section aria-labelledby="body-types-title" className="mx-auto w-full max-w-6xl px-4 py-16">
@@ -72,19 +72,21 @@ export function HomePage() {
             <li key={bodyType.value}>
               <Link
                 to={`/ilanlar?kasa=${bodyType.slug}`}
-                className="press group flex h-full flex-col overflow-hidden rounded-2xl bg-paper p-4 shadow-card hover:shadow-card-hover sm:p-5"
+                className="press group flex h-full flex-col overflow-hidden rounded-2xl bg-paper shadow-card hover:shadow-card-hover"
               >
-                <span className="font-display text-2xl font-semibold group-hover:text-brand-700">
-                  {bodyType.label}
-                </span>
-                <span className="mt-1 text-sm text-muted">{bodyType.description}</span>
-                <span className="mt-auto flex h-24 items-end pt-4 sm:h-28">
-                  <img
-                    src={BODY_TYPE_PHOTOS[bodyType.value]}
-                    alt=""
-                    loading="lazy"
-                    className="w-full transition-transform duration-500 ease-out group-hover:translate-x-1.5"
-                  />
+                <img
+                  src={BODY_TYPE_PHOTOS[bodyType.value]}
+                  alt=""
+                  width={640}
+                  height={400}
+                  loading="lazy"
+                  className="aspect-[8/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <span className="relative flex flex-1 flex-col bg-paper p-4">
+                  <span className="font-display text-2xl font-semibold group-hover:text-brand-700">
+                    {bodyType.label}
+                  </span>
+                  <span className="mt-1 text-sm text-muted">{bodyType.description}</span>
                 </span>
               </Link>
             </li>

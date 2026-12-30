@@ -14,7 +14,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     'bg-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(23_32_42/0.2)] hover:bg-brand-700 active:bg-brand-800',
   secondary: 'border border-line bg-paper text-ink hover:border-ink/40',
   ghost: 'text-ink hover:bg-ink/5',
-  onDark: 'border border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/15',
+  onDark:
+    'border border-white/25 bg-black/30 text-white backdrop-blur-md hover:border-white/50 hover:bg-white/15',
   danger: 'bg-danger text-white hover:bg-danger/90',
 };
 

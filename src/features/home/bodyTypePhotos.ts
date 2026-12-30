@@ -1,20 +1,20 @@
-import audiA3 from '@/assets/cars/audi-a3.webp';
-import bmw3 from '@/assets/cars/bmw-3.webp';
-import fordCMax from '@/assets/cars/ford-c-max.webp';
-import mercedesEEstate from '@/assets/cars/mercedes-e-estate.webp';
-import mercedesSCabrio from '@/assets/cars/mercedes-s-cabrio.webp';
-import nissanNavara from '@/assets/cars/nissan-navara.webp';
-import porsche911 from '@/assets/cars/porsche-911.webp';
-import renaultCaptur from '@/assets/cars/renault-captur.webp';
+import cabrio from '@/assets/body-types/cabrio.webp';
+import coupe from '@/assets/body-types/coupe.webp';
+import hatchback from '@/assets/body-types/hatchback.webp';
+import mpv from '@/assets/body-types/mpv.webp';
+import pickup from '@/assets/body-types/pickup.webp';
+import sedan from '@/assets/body-types/sedan.webp';
+import stationWagon from '@/assets/body-types/station-wagon.webp';
+import suv from '@/assets/body-types/suv.webp';
 import type { BodyType } from '@/shared/api/enums';
 
 export const BODY_TYPE_PHOTOS: Record<BodyType, string> = {
-  SEDAN: bmw3,
-  HATCHBACK: audiA3,
-  SUV: renaultCaptur,
-  STATION_WAGON: mercedesEEstate,
-  COUPE: porsche911,
-  CABRIO: mercedesSCabrio,
-  PICKUP: nissanNavara,
-  MPV: fordCMax,
+  SEDAN: sedan,
+  HATCHBACK: hatchback,
+  SUV: suv,
+  STATION_WAGON: stationWagon,
+  COUPE: coupe,
+  CABRIO: cabrio,
+  PICKUP: pickup,
+  MPV: mpv,
 };
