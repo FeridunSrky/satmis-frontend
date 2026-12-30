@@ -43,7 +43,7 @@ export function VehicleCard({ vehicle, href, badges, price, footer, actions }: V
   ];
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition-colors hover:border-brand-600">
+    <article className="group relative flex flex-col overflow-hidden w-full rounded-2xl bg-paper shadow-card transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-card-hover has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-brand-500">
       <div className="aspect-[4/3] overflow-hidden bg-surface">
         {vehicle.coverImageUrl ? (
           <img
@@ -51,7 +51,7 @@ export function VehicleCard({ vehicle, href, badges, price, footer, actions }: V
             alt={`${vehicleName} kapak görseli`}
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="size-full object-cover"
+            className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           <ListingImagePlaceholder />
@@ -62,14 +62,14 @@ export function VehicleCard({ vehicle, href, badges, price, footer, actions }: V
         {price}
         <h3 className="line-clamp-2 font-semibold">
           {/* The link covers the whole card; actions sit above it via z-index */}
-          <Link to={href} className="after:absolute after:inset-0">
+          <Link to={href} className="outline-none after:absolute after:inset-0">
             {vehicle.title}
           </Link>
         </h3>
         <p className="truncate text-sm text-muted">{vehicleName}</p>
         <ul className="flex flex-wrap gap-1.5" aria-label="Araç özeti">
           {specs.map((spec) => (
-            <li key={spec} className="rounded bg-surface px-2 py-0.5 text-xs font-semibold">
+            <li key={spec} className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold">
               {spec}
             </li>
           ))}

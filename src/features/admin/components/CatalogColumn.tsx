@@ -26,7 +26,7 @@ export function CatalogColumn({
   return (
     <section
       aria-label={title}
-      className="flex flex-col gap-4 rounded-2xl border border-line bg-paper p-4"
+      className="flex flex-col gap-4 rounded-2xl bg-paper shadow-card p-4"
     >
       <h3 className="font-semibold">{title}</h3>
       {placeholder ? (

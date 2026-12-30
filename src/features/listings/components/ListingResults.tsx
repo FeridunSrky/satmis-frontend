@@ -41,8 +41,11 @@ export function ListingResults<TItem extends { id: number }>({
     return empty;
   }
   return (
-    <div aria-busy={query.isFetching}>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div
+      aria-busy={query.isFetching}
+      className="animate-fade-in transition-opacity duration-200 aria-busy:opacity-60"
+    >
+      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {query.data.content.map((item) => (
           <li key={item.id} className="flex">
             {renderCard(item)}
@@ -60,11 +63,11 @@ function ListingGridSkeleton() {
   return (
     <div>
       <output className="sr-only">İlanlar yükleniyor...</output>
-      <ul aria-hidden="true" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul aria-hidden="true" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
           <li
             key={index}
-            className="animate-pulse overflow-hidden rounded-xl border border-line bg-paper"
+            className="animate-pulse overflow-hidden rounded-2xl bg-paper shadow-card"
           >
             <div className="aspect-[4/3] bg-surface" />
             <div className="space-y-3 p-4">

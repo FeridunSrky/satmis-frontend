@@ -30,10 +30,11 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
     <section aria-label="İlan görselleri">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-asphalt">
         <img
+          key={selectedImage.id}
           src={selectedImage.url}
           alt={`${title}, görsel ${selectedIndex + 1} / ${imageCount}`}
           referrerPolicy="no-referrer"
-          className="size-full object-contain"
+          className="size-full animate-fade-in object-contain"
         />
         {imageCount > 1 && (
           <>
@@ -52,7 +53,7 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
                 aria-current={index === selectedIndex ? 'true' : undefined}
                 onClick={() => setSelectedIndex(index)}
                 className={cn(
-                  'block h-16 w-20 overflow-hidden rounded-md border-2',
+                  'press block h-16 w-20 overflow-hidden rounded-md border-2',
                   index === selectedIndex ? 'border-brand-600' : 'border-transparent opacity-70',
                 )}
               >
@@ -85,7 +86,7 @@ function GalleryArrow({ direction, onClick }: GalleryArrowProps) {
       onClick={onClick}
       aria-label={isPrevious ? 'Önceki görsel' : 'Sonraki görsel'}
       className={cn(
-        'absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-xl font-bold text-ink shadow hover:bg-paper',
+        'absolute top-1/2 press grid size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-xl font-bold text-ink shadow-card hover:bg-paper',
         isPrevious ? 'left-3' : 'right-3',
       )}
     >

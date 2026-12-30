@@ -8,10 +8,11 @@ import { USER_MENU_LINKS } from './userMenuLinks';
 
 interface MobileNavProps {
   id: string;
+  isOpen: boolean;
   onNavigate: () => void;
 }
 
-export function MobileNav({ id, onNavigate }: MobileNavProps) {
+export function MobileNav({ id, isOpen, onNavigate }: MobileNavProps) {
   const status = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
   const logout = useLogout();
@@ -27,8 +28,9 @@ export function MobileNav({ id, onNavigate }: MobileNavProps) {
   return (
     <nav
       id={id}
+      hidden={!isOpen}
       aria-label="Mobil menü"
-      className="border-t border-line bg-paper px-4 pt-3 pb-5 md:hidden"
+      className="menu-panel absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] origin-top overflow-y-auto rounded-b-2xl bg-paper px-4 pt-3 pb-5 shadow-floating md:hidden"
     >
       <HeaderSearch className="mb-3" onSearch={onNavigate} />
       <div className="flex flex-col gap-1">

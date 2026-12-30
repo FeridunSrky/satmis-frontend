@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuthStore } from '@/features/auth/authStore';
 import { ButtonLink } from '@/shared/components/Button';
 import { PlateMark } from '@/shared/components/PlateMark';
 import { appName } from '@/shared/config/env';
+import { useDismiss } from '@/shared/hooks/useDismiss';
+import { cn } from '@/shared/lib/cn';
 import { HeaderSearch } from './HeaderSearch';
 import { MobileNav } from './MobileNav';
 import { navLinkClassName } from './navLinkClassName';
@@ -11,18 +13,23 @@ import { UserMenu } from './UserMenu';
 
 const plateText = appName.split('.')[0] ?? appName;
 
+const menuBarClassName =
+  'h-0.5 rounded bg-ink transition-[rotate,translate,opacity] duration-200 ease-out';
+
 export function Header() {
   const status = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useDismiss(headerRef, isMobileNavOpen, () => setIsMobileNavOpen(false));
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
+    <header ref={headerRef} className="material sticky top-0 z-30">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
         <Link to="/" aria-label={`${appName} ana sayfa`} className="shrink-0 rounded-md">
           <PlateMark text={plateText} />
         </Link>
-        <nav aria-label="Ana menü" className="hidden md:block">
+        <nav aria-label="Ana menü" className="hidden shrink-0 md:block">
           <NavLink to="/ilanlar" className={navLinkClassName}>
             İlanlar
           </NavLink>
@@ -56,22 +63,28 @@ export function Header() {
 
         <button
           type="button"
-          className="ml-auto grid size-10 place-items-center rounded-md hover:bg-ink/5 md:hidden"
+          className="ml-auto press grid size-10 place-items-center rounded-full hover:bg-ink/5 md:hidden"
           aria-expanded={isMobileNavOpen}
           aria-controls="mobile-nav"
           aria-label={isMobileNavOpen ? 'Menüyü kapat' : 'Menüyü aç'}
           onClick={() => setIsMobileNavOpen((open) => !open)}
         >
           <span aria-hidden="true" className="flex w-5 flex-col gap-1">
-            <span className="h-0.5 rounded bg-ink" />
-            <span className="h-0.5 rounded bg-ink" />
-            <span className="h-0.5 rounded bg-ink" />
+            <span
+              className={cn(menuBarClassName, isMobileNavOpen && 'translate-y-1.5 rotate-45')}
+            />
+            <span className={cn(menuBarClassName, isMobileNavOpen && 'opacity-0')} />
+            <span
+              className={cn(menuBarClassName, isMobileNavOpen && '-translate-y-1.5 -rotate-45')}
+            />
           </span>
         </button>
       </div>
-      {isMobileNavOpen && (
-        <MobileNav id="mobile-nav" onNavigate={() => setIsMobileNavOpen(false)} />
-      )}
+      <MobileNav
+        id="mobile-nav"
+        isOpen={isMobileNavOpen}
+        onNavigate={() => setIsMobileNavOpen(false)}
+      />
     </header>
   );
 }

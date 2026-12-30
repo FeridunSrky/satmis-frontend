@@ -40,7 +40,7 @@ export function ListingSpecs({ vehicle }: { vehicle: ListingVehicle }) {
   );
 
   return (
-    <dl className="grid grid-cols-1 divide-y divide-line rounded-xl border border-line bg-paper sm:grid-cols-2 sm:divide-y-0">
+    <dl className="grid grid-cols-1 divide-y divide-line rounded-2xl bg-paper shadow-card sm:grid-cols-2 sm:divide-y-0">
       {rows.map(([label, value]) => (
         <div key={label} className="flex justify-between gap-4 border-line px-4 py-3 sm:border-b">
           <dt className="text-muted">{label}</dt>

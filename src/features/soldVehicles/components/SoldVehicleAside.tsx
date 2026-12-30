@@ -12,7 +12,7 @@ interface SoldVehicleAsideProps {
 /** No seller, phone, favourite or report: a sold vehicle is a price record, not an offer. */
 export function SoldVehicleAside({ vehicle, actions }: SoldVehicleAsideProps) {
   return (
-    <aside className="flex flex-col gap-5 rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
+    <aside className="flex flex-col gap-5 rounded-2xl bg-paper shadow-card p-6 lg:sticky lg:top-24">
       <div>
         <span className="inline-flex items-center rounded-full bg-asphalt px-2.5 py-0.5 text-xs font-semibold text-white">
           Satıldı

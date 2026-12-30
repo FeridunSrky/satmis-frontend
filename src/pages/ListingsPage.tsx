@@ -15,7 +15,7 @@ import { formatNumber } from '@/shared/lib/format';
 
 function chipClassName(isActive: boolean) {
   return cn(
-    'rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors',
+    'press inline-block rounded-full border px-4 py-1.5 text-sm font-semibold',
     isActive
       ? 'border-brand-600 bg-brand-600 text-white'
       : 'border-line bg-paper text-ink hover:border-ink/40',

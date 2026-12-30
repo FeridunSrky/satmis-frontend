@@ -10,16 +10,17 @@ export interface ButtonStyleOptions {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800',
+  primary:
+    'bg-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(23_32_42/0.2)] hover:bg-brand-700 active:bg-brand-800',
   secondary: 'border border-line bg-paper text-ink hover:border-ink/40',
   ghost: 'text-ink hover:bg-ink/5',
-  onDark: 'border border-white/30 text-white hover:border-white hover:bg-white/5',
+  onDark: 'border border-white/25 bg-white/5 text-white hover:border-white/50 hover:bg-white/15',
   danger: 'bg-danger text-white hover:bg-danger/90',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
+  md: 'h-10 px-5 text-sm',
+  lg: 'h-12 px-7 text-base',
 };
 
 export function buttonClassName({
@@ -28,8 +29,8 @@ export function buttonClassName({
   fullWidth = false,
 }: ButtonStyleOptions = {}): string {
   return cn(
-    'inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap',
-    'transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+    'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap',
+    'press disabled:cursor-not-allowed disabled:opacity-60',
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && 'w-full',

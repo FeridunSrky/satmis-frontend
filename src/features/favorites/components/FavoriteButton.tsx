@@ -30,7 +30,7 @@ export function FavoriteButton({ listingId, isFavorite, favoriteCount }: Favorit
       aria-pressed={isFavorite}
       onClick={handleClick}
       className={cn(
-        'inline-flex h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold transition-colors',
+        'press inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold',
         isFavorite
           ? 'border-brand-600 bg-brand-50 text-brand-700'
           : 'border-line bg-paper text-ink hover:border-ink/40',

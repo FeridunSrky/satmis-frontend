@@ -48,7 +48,7 @@ export function FormDialog({ isOpen, title, description, onClose, children }: Fo
   }
   // In body, so a sticky or transformed ancestor cannot trap it under the sticky header
   return createPortal(
-    <div className="fixed inset-0 z-50 grid place-items-center bg-asphalt/60 p-4">
+    <div className="fixed inset-0 z-50 grid animate-fade-in place-items-center bg-asphalt/50 p-4 backdrop-blur-xs">
       {/* Rendered open rather than via showModal(): the backdrop and focus handling are ours */}
       <dialog
         open
@@ -56,7 +56,7 @@ export function FormDialog({ isOpen, title, description, onClose, children }: Fo
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="static m-0 max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl bg-paper p-6 text-ink shadow-xl"
+        className="static m-0 max-h-[calc(100dvh-2rem)] w-full max-w-lg animate-dialog-in overflow-y-auto rounded-2xl bg-paper p-6 text-ink shadow-floating"
       >
         <h2 id={titleId} className="font-display text-2xl font-bold">
           {title}

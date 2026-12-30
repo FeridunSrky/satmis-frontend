@@ -66,13 +66,13 @@ function OpenConfirmDialog({
 
   // In body, so a sticky or transformed ancestor cannot trap it under the sticky header
   return createPortal(
-    <div className="fixed inset-0 z-50 grid place-items-center bg-asphalt/60 p-4">
+    <div className="fixed inset-0 z-50 grid animate-fade-in place-items-center bg-asphalt/50 p-4 backdrop-blur-xs">
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-paper p-6 shadow-xl"
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-md animate-dialog-in overflow-y-auto rounded-2xl bg-paper p-6 shadow-floating"
       >
         <h2 id={titleId} className="font-display text-2xl font-bold">
           {title}

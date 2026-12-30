@@ -14,7 +14,7 @@ export function BodyPartsReport({ bodyParts }: { bodyParts: BodyPartConditions |
         Boya / Değişen
       </h2>
       {bodyParts ? (
-        <div className="grid gap-6 rounded-xl border border-line bg-paper p-5 sm:grid-cols-2">
+        <div className="grid gap-6 rounded-2xl bg-paper shadow-card p-5 sm:grid-cols-2">
           <BodyPartsDiagram value={bodyParts} />
           <div>
             <p className="font-semibold">{summarizeBodyParts(bodyParts)}</p>
