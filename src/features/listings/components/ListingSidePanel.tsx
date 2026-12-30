@@ -14,7 +14,7 @@ export function ListingSidePanel({ listing }: { listing: ListingDetail }) {
   const isOwner = currentUserId === listing.seller.id;
 
   return (
-    <aside className="flex flex-col gap-5 rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
+    <aside className="flex flex-col gap-5 rounded-2xl bg-paper shadow-card p-6 lg:sticky lg:top-24">
       <div>
         <p className="font-display text-4xl font-bold text-brand-700">
           {formatPrice(listing.price, listing.currency)}

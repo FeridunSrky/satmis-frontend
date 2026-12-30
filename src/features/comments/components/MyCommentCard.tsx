@@ -9,7 +9,7 @@ export function MyCommentCard({ comment }: { comment: MyComment }) {
   const kind = comment.parentId === null ? 'Yorum' : 'Cevap';
 
   return (
-    <article className="flex w-full flex-col gap-3 rounded-2xl border border-line bg-paper p-5">
+    <article className="flex w-full flex-col gap-3 rounded-2xl bg-paper shadow-card p-5">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to={`/ilan/${comment.listingId}`}

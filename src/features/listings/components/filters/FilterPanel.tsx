@@ -19,7 +19,7 @@ export function FilterPanel({
   priceLabel,
 }: FilterPanelProps) {
   return (
-    <div className="flex flex-col gap-8 rounded-2xl border border-line bg-paper p-5">
+    <div className="flex flex-col gap-8 rounded-2xl bg-paper shadow-card p-5">
       <VehicleCatalogFilters filters={filters} onChange={onChange} />
       <LocationFilters filters={filters} onChange={onChange} />
       <RangeFilters filters={filters} onChange={onChange} priceLabel={priceLabel} />

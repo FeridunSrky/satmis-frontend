@@ -15,7 +15,7 @@ interface ProfileCardProps {
 
 function ProfileCard({ title, description, children }: ProfileCardProps) {
   return (
-    <section className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
+    <section className="rounded-2xl bg-paper shadow-card p-6 sm:p-8">
       <h2 className="font-display text-2xl font-bold">{title}</h2>
       <p className="mt-1 text-sm text-muted">{description}</p>
       <div className="mt-6">{children}</div>

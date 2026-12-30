@@ -13,7 +13,7 @@ interface CommentItemProps {
 
 export function CommentItem({ comment, listingId, allowReplies, onOutdated }: CommentItemProps) {
   return (
-    <article className="rounded-2xl border border-line bg-paper p-5">
+    <article className="rounded-2xl bg-paper shadow-card p-5">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-semibold">{comment.authorName}</p>
         <CommentDate isoTimestamp={comment.createdAt} />

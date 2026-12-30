@@ -16,7 +16,7 @@ export function AdminCommentCard({ comment, onReload }: AdminCommentCardProps) {
   const isReply = comment.parent !== null;
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-line bg-paper p-5">
+    <article className="flex flex-col gap-3 rounded-2xl bg-paper shadow-card p-5">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-semibold">{isReply ? 'İlan sahibinin cevabı' : 'Yorum'}</p>
         <CommentStatusBadge status={comment.status} />

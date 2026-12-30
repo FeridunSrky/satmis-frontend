@@ -1,11 +1,16 @@
+import { useRef } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 import { EmailVerificationBanner } from '@/features/auth/components/EmailVerificationBanner';
 import { PhoneVerificationBanner } from '@/features/auth/components/PhoneVerificationBanner';
 import { PhoneVerificationDialog } from '@/features/auth/components/PhoneVerificationDialog';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { usePageTransition } from './usePageTransition';
 
 export function AppLayout() {
+  const mainRef = useRef<HTMLElement>(null);
+  usePageTransition(mainRef);
+
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <a
@@ -17,7 +22,7 @@ export function AppLayout() {
       <Header />
       <EmailVerificationBanner />
       <PhoneVerificationBanner />
-      <main id="main-content" className="flex flex-1 flex-col">
+      <main ref={mainRef} id="main-content" className="flex flex-1 flex-col">
         <Outlet />
       </main>
       <Footer />

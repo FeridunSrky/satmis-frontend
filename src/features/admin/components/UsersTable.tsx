@@ -21,7 +21,7 @@ const cellClassName = 'px-3 py-3 align-middle whitespace-nowrap';
 // Wide on purpose: on small screens the wrapper scrolls sideways instead of squeezing columns
 export function UsersTable({ users }: { users: AdminUser[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-line bg-paper">
+    <div className="overflow-x-auto rounded-2xl bg-paper shadow-card">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">Kullanıcılar</caption>
         <thead className="border-b border-line bg-surface text-xs text-muted uppercase">

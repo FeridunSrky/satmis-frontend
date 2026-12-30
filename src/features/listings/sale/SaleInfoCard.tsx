@@ -17,7 +17,7 @@ export function SaleInfoCard({ listing, className }: SaleInfoCardProps) {
   return (
     <section
       aria-labelledby="sale-info-title"
-      className={cn('rounded-2xl border border-line bg-paper p-6', className)}
+      className={cn('rounded-2xl bg-paper shadow-card p-6', className)}
     >
       <h2 id="sale-info-title" className="font-display text-2xl font-bold">
         Satış bilgisi

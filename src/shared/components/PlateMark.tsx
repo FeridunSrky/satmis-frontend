@@ -15,7 +15,7 @@ export function PlateMark({ text, size = 'sm', className }: PlateMarkProps) {
         'inline-flex items-stretch overflow-hidden border-ink bg-paper text-ink',
         isLarge
           ? 'rounded-xl border-[5px] shadow-[0_18px_40px_-12px_rgb(0_0_0/0.55)]'
-          : 'rounded-md border-2',
+          : 'rounded-[0.3rem] border-2',
         className,
       )}
     >
