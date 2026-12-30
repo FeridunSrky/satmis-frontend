@@ -46,7 +46,7 @@ export function SideBannerLayout() {
   const isOnSoldPages = pathname.startsWith(SOLD_PRICES_BANNER.to);
 
   return (
-    <div className="relative flex flex-1 flex-col 2xl:min-h-[44rem]">
+    <div className="relative flex flex-1 flex-col 2xl:min-h-[calc(100dvh-4rem)]">
       <Outlet />
       <SideBanner side="left" banner={SELL_BANNER} />
       <SideBanner side="right" banner={isOnSoldPages ? FOR_SALE_BANNER : SOLD_PRICES_BANNER} />
@@ -59,24 +59,29 @@ function SideBanner({ side, banner }: { side: 'left' | 'right'; banner: Banner }
     <aside
       aria-label={banner.title}
       className={cn(
-        'absolute inset-y-0 hidden w-[calc((100%-72rem)/2)] px-2 py-10 2xl:block',
+        'absolute inset-y-0 hidden w-[calc((100%-72rem)/2)] 2xl:block',
         side === 'left' ? 'left-0' : 'right-0',
       )}
     >
-      <div className="press group sticky top-24 mx-auto flex h-[min(36rem,calc(100dvh-8rem))] max-w-60 flex-col overflow-hidden rounded-2xl bg-asphalt text-white shadow-card hover:shadow-card-hover">
-        <div className="min-h-0 flex-1 overflow-hidden">
+      {/* Fills the gutter from the header to the bottom of the screen and stays there on scroll */}
+      <div className="group sticky top-16 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-asphalt text-white">
+        <div className="relative min-h-0 flex-1 overflow-hidden">
           <img
             src={banner.photo}
             alt=""
             loading="lazy"
             className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-asphalt to-transparent"
+          />
         </div>
-        <div className="p-4">
-          <p className="font-display text-2xl leading-tight font-bold text-balance">
+        <div className="mx-auto w-full max-w-80 p-4 pb-8 min-[112rem]:px-6">
+          <p className="font-display text-2xl leading-tight min-[112rem]:text-4xl font-bold text-balance">
             {banner.title}
           </p>
-          <p className="mt-2 text-sm text-white/75">{banner.text}</p>
+          <p className="mt-2 text-sm text-white/75 min-[112rem]:text-base">{banner.text}</p>
           {/* The link covers the whole banner */}
           <Link
             to={banner.to}
