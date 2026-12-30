@@ -4,7 +4,7 @@ Fotoğraflar [Pixabay](https://pixabay.com) üzerinden, [Pixabay içerik lisans�
 
 - `cars/`: Araçların arka planı silindi, hepsi sağa çevrildi ve gece ışığına göre renklendirildi. Farlar, gölge ve yoldaki yansıma görselin içinde.
 - `cars/bosphorus-road.webp`: Köprü ve deniz fotoğraf, öndeki yol ve bariyer sonradan eklendi.
-- `body-types/`: Fotoğraflar sadece kırpıldı.
+- `body-types/` ve `banners/`: Fotoğraflar sadece kırpıldı.
 
 | Dosya                           | Fotoğrafçı         | Kaynak                                                                            |
 | ------------------------------- | ------------------ | --------------------------------------------------------------------------------- |
@@ -25,3 +25,5 @@ Fotoğraflar [Pixabay](https://pixabay.com) üzerinden, [Pixabay içerik lisans�
 | `body-types/cabrio.webp`        | VariousPhotography | [1737913](https://pixabay.com/photos/mercedes-car-transport-auto-motor-1737913/)  |
 | `body-types/pickup.webp`        | Tordinator         | [1694345](https://pixabay.com/photos/nissan-navara-pickup-automobile-1694345/)    |
 | `body-types/mpv.webp`           | Skibka             | [4488369](https://pixabay.com/photos/car-nature-fiat-vehicle-road-4488369/)       |
+| `banners/handshake.webp`        | un-perfekt         | [4002834](https://pixabay.com/photos/handshake-hands-friendship-friends-4002834/) |
+| `banners/car-key.webp`          | OleksandrPidvalnyi | [6688969](https://pixabay.com/photos/car-keys-transport-auto-vehicle-6688969/)    |
