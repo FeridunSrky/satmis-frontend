@@ -14,7 +14,11 @@ import { PhoneCodeForm } from './PhoneCodeForm';
 
 const PROFILE_PATH = '/profil';
 
-/** Mounted once in the layout; shown while it is open and the signed-in user still needs it. */
+/**
+ * Mounted once in the layout; shown while it is open and the signed-in user still needs it. It does
+ * not check `phoneVerificationEnabled`: the prompts that open it do, and a PHONE_NOT_VERIFIED answer
+ * proves the switch is on even if the loaded user is older than that.
+ */
 export function PhoneVerificationDialog() {
   const isOpen = usePhoneVerificationStore((state) => state.isOpen);
   const close = usePhoneVerificationStore((state) => state.close);

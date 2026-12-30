@@ -45,7 +45,11 @@ export function ProfileForm({ user }: ProfileFormProps) {
       const updatedUser = await updateProfile.mutateAsync(values);
       reset(toFormValues(updatedUser));
       // The backend drops the verification only when the number really changed
-      setHasNewUnverifiedPhone(updatedUser.phone !== user.phone && !updatedUser.phoneVerified);
+      setHasNewUnverifiedPhone(
+        updatedUser.phoneVerificationEnabled &&
+          updatedUser.phone !== user.phone &&
+          !updatedUser.phoneVerified,
+      );
       toast.success('Profil bilgileriniz kaydedildi');
     } catch (error) {
       applyServerErrors(toApiError(error), setError, { formFields: PROFILE_FIELDS });

@@ -4,7 +4,13 @@ import { http as mockHttp, HttpResponse } from 'msw/http';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { UserResponse } from '@/shared/api/types';
 import { confirmDialog } from '@/test/dialogHelpers';
-import { buildErrorResponse, phoneUnverifiedUser, testUser, unverifiedUser } from '@/test/fixtures';
+import {
+  buildErrorResponse,
+  phoneUnverifiedUser,
+  phoneVerificationOffUser,
+  testUser,
+  unverifiedUser,
+} from '@/test/fixtures';
 import { createTestPhoto, installImageFakes, mockImageBackend } from '@/test/imageMocks';
 import {
   buildListingDetail,
@@ -196,6 +202,7 @@ describe('phone verification banner', () => {
     ['emailUnverified_showsOnlyTheEmailBanner', unverifiedUser, true, false],
     ['emailVerifiedPhoneNot_showsThePhoneBanner', phoneUnverifiedUser, false, true],
     ['bothVerified_showsNoBanner', testUser, false, false],
+    ['verificationSwitchedOff_showsNoBanner', phoneVerificationOffUser, false, false],
   ])('%s', async (_name, signedInUser, emailBanner, phoneBanner) => {
     signInAs(1, signedInUser);
     renderApp('/');
@@ -293,6 +300,85 @@ describe('phone status on the profile', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Doğrulanmadı')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Telefon doğrulama' })).toBeInTheDocument();
+  });
+});
+
+describe('phone verification switched off', () => {
+  it('createListing_showsNoPrompt_andSaves', async () => {
+    signInAs(1, phoneVerificationOffUser);
+    mockCatalog();
+    installImageFakes();
+    mockImageBackend();
+    server.use(
+      mockHttp.post(apiUrl('/listings'), () =>
+        HttpResponse.json(buildListingDetail({ ...ownListingOverrides, id: 12 }), { status: 201 }),
+      ),
+    );
+    const { router } = renderApp('/ilan-ver');
+    const user = userEvent.setup();
+    await screen.findByRole('heading', { name: 'İlan ver' });
+    expect(screen.queryByText(PROMPT)).not.toBeInTheDocument();
+
+    await fillListingFields(user);
+    await pickPhotos(user, [createTestPhoto(4032, 3024)]);
+    await screen.findByRole('img', { name: 'Görsel 1 (kapak)' });
+    await user.click(screen.getByRole('button', { name: 'İlanı yayınla' }));
+    await confirmDialog(user, 'Gönder');
+
+    await waitFor(() => expect(currentPath(router)).toBe('/ilan/12'));
+  });
+
+  it('profile_numberChanged_asksForNoVerification', async () => {
+    signInAs(1, phoneVerificationOffUser);
+    server.use(
+      mockHttp.get(apiUrl('/users/me'), () => HttpResponse.json(phoneVerificationOffUser)),
+      mockHttp.put(apiUrl('/users/me'), () =>
+        HttpResponse.json({ ...phoneVerificationOffUser, phone: '+905551112233' }),
+      ),
+    );
+    renderApp('/profil');
+    const user = userEvent.setup();
+
+    const phoneField = await screen.findByLabelText('Telefon');
+    expect(screen.queryByText('Doğrulanmadı')).not.toBeInTheDocument();
+    await user.clear(phoneField);
+    await user.type(phoneField, '0555 111 22 33');
+    await user.click(screen.getByRole('button', { name: 'Değişiklikleri kaydet' }));
+
+    expect(await screen.findByText('Profil bilgileriniz kaydedildi')).toBeInTheDocument();
+    expect(screen.queryByText(/Numaranız değişti/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Doğrulanmadı')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Doğrula' })).not.toBeInTheDocument();
+  });
+
+  it('switchedOnAfterSignIn_refusedUploadStillOpensTheDialog', async () => {
+    signInAs(1, phoneVerificationOffUser);
+    mockCatalog();
+    installImageFakes();
+    server.use(
+      mockHttp.post(apiUrl('/listing-images'), () =>
+        errorAnswer(422, PROMPT, 'PHONE_NOT_VERIFIED'),
+      ),
+    );
+    renderApp('/ilan-ver');
+    const user = userEvent.setup();
+    await screen.findByRole('heading', { name: 'İlan ver' });
+
+    await pickPhotos(user, [createTestPhoto(4032, 3024)]);
+
+    expect(await screen.findByRole('dialog', { name: DIALOG_NAME })).toBeInTheDocument();
+  });
+
+  it('switchedOffAfterSignIn_sendingACodeShowsTheBackendMessage', async () => {
+    signInAs(1, storedUnverifiedUser);
+    mockSendCode(() => errorAnswer(422, 'Telefon doğrulama şu anda kullanılmıyor'));
+    renderApp('/');
+
+    const dialog = await sendCode(userEvent.setup());
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(
+      'Telefon doğrulama şu anda kullanılmıyor',
+    );
   });
 });
 
