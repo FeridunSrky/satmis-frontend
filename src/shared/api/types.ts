@@ -11,6 +11,8 @@ export interface UserResponse {
   emailVerified: boolean;
   /** Proven by an SMS code; needed to create listings and upload listing images. */
   phoneVerified: boolean;
+  /** A site-wide switch, the same for everyone: while off, nothing asks for a verified phone. */
+  phoneVerificationEnabled: boolean;
 }
 
 // The refresh token travels only in the httpOnly `satmis_refresh` cookie, never in the body.

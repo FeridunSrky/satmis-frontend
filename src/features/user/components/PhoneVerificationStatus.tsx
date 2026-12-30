@@ -10,6 +10,9 @@ export function PhoneVerificationStatus({ user }: { user: UserResponse }) {
   if (user.phoneVerified) {
     return <VerifiedBadge label="Doğrulandı" />;
   }
+  if (!user.phoneVerificationEnabled) {
+    return null;
+  }
   return (
     <div className="flex flex-wrap items-center gap-3 text-sm">
       <span className="font-semibold text-danger">Doğrulanmadı</span>

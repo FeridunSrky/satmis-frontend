@@ -9,6 +9,7 @@ export const testUser: UserResponse = {
   role: 'USER',
   emailVerified: true,
   phoneVerified: true,
+  phoneVerificationEnabled: true,
 };
 
 export const unverifiedUser: UserResponse = {
@@ -18,6 +19,12 @@ export const unverifiedUser: UserResponse = {
 };
 
 export const phoneUnverifiedUser: UserResponse = { ...testUser, phoneVerified: false };
+
+/** The site runs without phone verification, so this user is not asked for it. */
+export const phoneVerificationOffUser: UserResponse = {
+  ...phoneUnverifiedUser,
+  phoneVerificationEnabled: false,
+};
 
 export const adminUser: UserResponse = {
   ...testUser,

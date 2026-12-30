@@ -6,7 +6,9 @@ export const PHONE_VERIFICATION_PROMPT = 'İlan verebilmek için telefon numaran
 
 /** One prompt at a time: the e-mail comes first, as the backend checks it first. */
 export function needsPhoneVerification(user: UserResponse | null): boolean {
-  return user?.emailVerified === true && user.phoneVerified === false;
+  return (
+    user?.emailVerified === true && user.phoneVerificationEnabled && user.phoneVerified === false
+  );
 }
 
 /** How long a texted code is valid. */
